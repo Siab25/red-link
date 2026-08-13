@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: redlink
+    description: REDLINK application operations
 paths:
   /healthz:
     get:
@@ -24,6 +26,19 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /redlink/status:
+    get:
+      operationId: redlinkStatus
+      tags: [redlink]
+      summary: REDLINK service status
+      description: Returns the REDLINK foundation service status and mission.
+      responses:
+        "200":
+          description: REDLINK is online
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RedlinkStatus"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +48,20 @@ components:
           type: string
       required:
         - status
+    RedlinkStatus:
+      type: object
+      properties:
+        name:
+          type: string
+        status:
+          type: string
+        phase:
+          type: string
+        mission:
+          type: string
+      required:
+        - name
+        - status
+        - phase
+        - mission
 
